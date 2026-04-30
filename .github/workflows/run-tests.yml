@@ -1,20 +1,24 @@
-name: run-tests
+name: CI
 
 on:
   push:
     paths:
       - '**.php'
       - '.github/workflows/run-tests.yml'
-      - 'phpunit.xml.dist'
       - 'composer.json'
       - 'composer.lock'
+      - 'phpunit.xml.dist'
+      - 'phpstan.neon.dist'
+      - 'rector.php'
   pull_request:
     paths:
       - '**.php'
       - '.github/workflows/run-tests.yml'
-      - 'phpunit.xml.dist'
       - 'composer.json'
       - 'composer.lock'
+      - 'phpunit.xml.dist'
+      - 'phpstan.neon.dist'
+      - 'rector.php'
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -28,7 +32,7 @@ jobs:
       fail-fast: true
       matrix:
         os: [ubuntu-latest, windows-latest]
-        php: [8.5, 8.4, 8.3]
+        php: [8.5, 8.4]
         laravel: [13.*, 12.*]
         stability: [prefer-lowest, prefer-stable]
         include:
@@ -37,7 +41,7 @@ jobs:
           - laravel: 12.*
             testbench: 10.*
 
-    name: P${{ matrix.php }} - L${{ matrix.laravel }} - ${{ matrix.stability }} - ${{ matrix.os }}
+    name: Tests - P${{ matrix.php }} - L${{ matrix.laravel }} - ${{ matrix.stability }} - ${{ matrix.os }}
 
     steps:
       - name: Checkout code
@@ -65,3 +69,36 @@ jobs:
 
       - name: Execute tests
         run: vendor/bin/pest --ci
+
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    name: Pint, Rector, PHPStan
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: dom, curl, libxml, mbstring, zip, pcntl, pdo, sqlite, pdo_sqlite, bcmath, soap, intl, gd, exif, iconv, imagick, fileinfo
+          coverage: none
+
+      - name: Setup problem matchers
+        run: |
+          echo "::add-matcher::${{ runner.tool_cache }}/php.json"
+          echo "::add-matcher::${{ runner.tool_cache }}/phpstan.json"
+
+      - name: Install dependencies
+        run: composer update --prefer-dist --no-interaction
+
+      - name: Run Pint
+        run: vendor/bin/pint --test
+
+      - name: Run Rector
+        run: vendor/bin/rector process --dry-run
+
+      - name: Run PHPStan
+        run: vendor/bin/phpstan analyse --error-format=github
