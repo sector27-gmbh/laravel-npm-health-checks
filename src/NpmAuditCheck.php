@@ -378,11 +378,18 @@ class NpmAuditCheck extends Check
 
     private function normalizePath(string $path): string
     {
-        if (str_starts_with($path, DIRECTORY_SEPARATOR)) {
+        if ($this->isAbsolutePath($path)) {
             return $path;
         }
 
         return base_path($path);
+    }
+
+    private function isAbsolutePath(string $path): bool
+    {
+        return str_starts_with($path, '/')
+            || str_starts_with($path, '\\')
+            || preg_match('/^[A-Z]:[\/\\\\]/i', $path) === 1;
     }
 
     private function ensurePathCanBeAudited(string $path): void

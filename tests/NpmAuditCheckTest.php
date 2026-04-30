@@ -129,3 +129,14 @@ it('fails when a configured path has no npm lock file', function (): void {
         ->and($runner->calls)->toBeEmpty()
         ->and($result->meta['errors'][0])->toContain('package-lock.json');
 });
+
+it('does not prefix windows absolute paths with the application base path', function (): void {
+    $path = 'C:\\missing-laravel-npm-health-checks-project';
+
+    $result = NpmAuditCheck::new()
+        ->atPath($path)
+        ->useRunner(new FakeNpmAuditRunner)
+        ->run();
+
+    expect($result->meta['errors'][0])->toBe("The npm audit path [{$path}] does not exist.");
+});
