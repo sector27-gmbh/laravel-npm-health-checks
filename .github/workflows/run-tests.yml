@@ -2,23 +2,7 @@ name: CI
 
 on:
   push:
-    paths:
-      - '**.php'
-      - '.github/workflows/run-tests.yml'
-      - 'composer.json'
-      - 'composer.lock'
-      - 'phpunit.xml.dist'
-      - 'phpstan.neon.dist'
-      - 'rector.php'
   pull_request:
-    paths:
-      - '**.php'
-      - '.github/workflows/run-tests.yml'
-      - 'composer.json'
-      - 'composer.lock'
-      - 'phpunit.xml.dist'
-      - 'phpstan.neon.dist'
-      - 'rector.php'
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
