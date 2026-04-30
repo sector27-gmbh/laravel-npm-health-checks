@@ -1,0 +1,44 @@
+name: Fix PHP code style issues
+
+on:
+  push:
+    paths:
+      - '**.php'
+      - '.github/workflows/fix-php-code-style-issues.yml'
+      - 'composer.json'
+      - 'composer.lock'
+      - 'pint.json'
+  pull_request:
+    paths:
+      - '**.php'
+      - '.github/workflows/fix-php-code-style-issues.yml'
+      - 'composer.json'
+      - 'composer.lock'
+      - 'pint.json'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  php-code-style:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    name: PHP Code Style
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: dom, curl, libxml, mbstring, zip, pcntl, pdo, sqlite, pdo_sqlite, bcmath, soap, intl, gd, exif, iconv, imagick, fileinfo
+          coverage: none
+
+      - name: Install dependencies
+        run: composer update --prefer-dist --no-interaction
+
+      - name: Run Pint
+        run: vendor/bin/pint --test

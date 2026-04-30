@@ -2,7 +2,7 @@
 
 [![Latest Version on Packagist](https://img.shields.io/packagist/v/sector27-gmbh/laravel-npm-health-checks.svg?style=flat-square)](https://packagist.org/packages/sector27-gmbh/laravel-npm-health-checks)
 [![GitHub Tests Action Status](https://img.shields.io/github/actions/workflow/status/sector27-gmbh/laravel-npm-health-checks/run-tests.yml?branch=main&label=tests&style=flat-square)](https://github.com/sector27-gmbh/laravel-npm-health-checks/actions?query=workflow%3Arun-tests+branch%3Amain)
-[![GitHub Code Style Action Status](https://img.shields.io/github/actions/workflow/status/sector27-gmbh/laravel-npm-health-checks/fix-php-code-style-issues.yml?branch=main&label=code%20style&style=flat-square)](https://github.com/sector27-gmbh/laravel-npm-health-checks/actions?query=workflow%3A"Fix+php+code+style+issues"+branch%3Amain)
+[![GitHub Code Style Action Status](https://img.shields.io/github/actions/workflow/status/sector27-gmbh/laravel-npm-health-checks/fix-php-code-style-issues.yml?branch=main&label=code%20style&style=flat-square)](https://github.com/sector27-gmbh/laravel-npm-health-checks/actions/workflows/fix-php-code-style-issues.yml)
 [![Total Downloads](https://img.shields.io/packagist/dt/sector27-gmbh/laravel-npm-health-checks.svg?style=flat-square)](https://packagist.org/packages/sector27-gmbh/laravel-npm-health-checks)
 
 This package adds a [Laravel Health](https://github.com/spatie/laravel-health) check for npm security advisories. It runs `npm audit --json`, stores the parsed audit output as check meta, and reports warnings or failures based on configurable severity thresholds.
