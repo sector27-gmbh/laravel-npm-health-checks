@@ -11,6 +11,6 @@ class LaravelNpmHealthChecksServiceProvider extends PackageServiceProvider
     {
         $package
             ->name('laravel-npm-health-checks')
-            ->hasConfigFile();
+            ->hasConfigFile('laravel-npm-health-checks');
     }
 }

@@ -1,8 +1,13 @@
 <?php
 
+use Sector27\LaravelNpmHealthChecks\Enums\NpmAuditSeverity;
 use Sector27\LaravelNpmHealthChecks\NpmAuditCheck;
 use Sector27\LaravelNpmHealthChecks\Tests\Support\FakeNpmAuditRunner;
 use Spatie\Health\Enums\Status;
+
+it('loads the package config file', function (): void {
+    expect(config('laravel-npm-health-checks.failure_threshold'))->toBe(NpmAuditSeverity::High->value);
+});
 
 it('passes without a notification message when npm audit reports no vulnerabilities', function (): void {
     $path = $this->makeNpmProject();
