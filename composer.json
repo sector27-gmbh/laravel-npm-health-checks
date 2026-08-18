@@ -24,7 +24,7 @@
         "php": "^8.4",
         "spatie/laravel-health": "^1.22",
         "spatie/laravel-package-tools": "^1.16",
-        "symfony/process": "^7.0"
+        "symfony/process": "^7.0 || ^8.0"
     },
     "require-dev": {
         "larastan/larastan": "^3.0",
